@@ -16,14 +16,26 @@ return new class extends Migration
             $table->string('title');
             $table->string('author');
             $table->string('genre');
-            $table->integer('nPages')->unsigned();
+            $table->integer('nPages')
+            ->unsigned();
             $table->enum('status', ['available', 'reading', 'finished']);
-            $table->text('description')->nullable();
-            $table->unsignedBigInteger('added_by');
-            $table->unsignedBigInteger('borrowed_by')->nullable();
+            $table->text('description')
+            ->nullable();
+            $table->foreignId('added_by')
+            ->constrained(
+                table: 'users', indexName: 'id'
+            )
+            ->nullable()
+            ->cascadeOnUpdate()
+            ->nullOnDelete();
 
-            $table->foreign('added_by')->references('id')->on('users');
-            $table->foreign('borrowed_by')->references('id')->on('users');
+            $table->foreignId('borrowed_by')
+            ->constrained(
+                table: 'users', indexName: 'id'
+            )
+            ->nullable()
+            ->cascadeOnUpdate()
+            ->nullOnDelete();
             
             $table->timestamps();
         });
