@@ -15,20 +15,21 @@ return new class extends Migration
             $table->id();
             $table->text('content');
             $table->enum('stars', [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]);
-            $$table->foreignId('book_id')
-            ->constrained(
-                table: 'book', indexName: 'id'
-            )
-            ->nullable()
-            ->cascadeOnUpdate()
-            ->cascadeOnDelete();
-            $table->foreignId('user_id')
-            ->constrained(
-                table: 'users', indexName: 'id'
-            )
-            ->nullable()
-            ->cascadeOnUpdate()
-            ->cascadeOnDelete();
+            $table->unsignedBigInteger('book_id')
+            ->nullable();
+            
+            $table->unsignedBigInteger('user_id')
+            ->nullable();
+
+            $table->foreign('book_id')
+            ->references('id')->on('books')
+            ->noActionOnUpdate()
+            ->noActionOnDelete();
+
+            $table->foreign('user_id')
+            ->references('id')->on('users')
+            ->noActionOnUpdate()
+            ->noActionOnDelete();
 
             $table->timestamps();
         });
