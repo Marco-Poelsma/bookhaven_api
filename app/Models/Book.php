@@ -18,9 +18,9 @@ class Book extends Model
         'borrowed_by'
     ];
 
-    public function addedUser() : HasOne
+    public function addedUser() : BelongsTo
     {
-        return $this->hasOne(User::class);
+        return $this->belongsTo(User::class);
     }
 
     public function borrowedUser() : ?BelongsTo

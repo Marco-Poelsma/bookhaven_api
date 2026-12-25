@@ -30,9 +30,9 @@ class User extends Authenticatable
         ];
     }
 
-    public function createdBooks(): ?HasOne
+    public function createdBooks(): ?HasMany
     {
-        return $this->hasOne(Book::class, 'added_by');
+        return $this->hasMany(Book::class, 'added_by');
     }
 
     public function borrowedBooks(): ?HasMany
