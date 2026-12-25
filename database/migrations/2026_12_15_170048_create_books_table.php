@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('author');
-            $table->string('genre');
-            $table->integer('nPages')
+            $table->string('category');
+            $table->integer('pages')
             ->unsigned();
             $table->enum('status', ['available', 'reading', 'finished']);
             $table->text('description')

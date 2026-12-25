@@ -29,4 +29,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function createdBooks(): ?HasOne
+    {
+        return $this->hasOne(Book::class, 'added_by');
+    }
+
+    public function borrowedBooks(): ?HasMany
+    {
+        return $this->hasMany(Book::class, 'borrowed_by');
+    }
+
+    public function reviews(): ?HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
 }
